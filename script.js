@@ -13,11 +13,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const bodyVideo = document.querySelector(".body-bg-video");
   const bgVideos = [headerVideo, bodyVideo].filter(Boolean);
 
-  // Smooth theme-matched preloader across fonts, key media, and intro/header video
+  // Smooth theme-matched preloader across fonts, images, and intro/header/body videos
   if (pageLoader) {
     const startTime = performance.now();
     const MIN_DISPLAY_MS = 650;
-    const MAX_WAIT_MS = 5500;
+    const MAX_WAIT_MS = 8000;
     const ARC_CIRCUMFERENCE = 389.56;
 
     const preloadImageUrls = [
@@ -47,38 +47,93 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    // 3. Video preloading helper (resolves once playable or if browser errors/defers)
+    // 3. Video preloading helper: waits cleanly for playable buffer, with mobile throttle guard
     const waitForVideo = (video, minReadyState) => {
       if (!video) return Promise.resolve();
+      if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        return Promise.resolve();
+      }
       if (video.readyState >= minReadyState) return Promise.resolve();
+
+      if (video.networkState === HTMLMediaElement.NETWORK_EMPTY) {
+        try {
+          video.load();
+        } catch (_) {}
+      }
+
       return new Promise((resolve) => {
+        let settled = false;
+        let graceTimer = null;
+
         const done = () => {
-          video.removeEventListener("canplay", done);
+          if (settled) return;
+          settled = true;
+          if (graceTimer) {
+            window.clearTimeout(graceTimer);
+            graceTimer = null;
+          }
+          video.removeEventListener("canplay", onCanPlay);
           video.removeEventListener("canplaythrough", done);
-          video.removeEventListener("loadeddata", done);
+          video.removeEventListener("loadeddata", onLoadedData);
           video.removeEventListener("error", done);
+          video.removeEventListener("stalled", onStallOrSuspend);
+          video.removeEventListener("suspend", onStallOrSuspend);
           resolve();
         };
+
+        const onCanPlay = () => {
+          if (video.readyState >= minReadyState || minReadyState <= 3) {
+            done();
+          }
+        };
+
+        const onLoadedData = () => {
+          if (minReadyState <= 2) {
+            done();
+            return;
+          }
+          // On iOS/mobile browsers that pause after frame 1 until interaction, don't hang
+          if (!graceTimer) {
+            graceTimer = window.setTimeout(done, 1400);
+          }
+        };
+
+        const onStallOrSuspend = () => {
+          if (video.readyState >= 2 && !graceTimer) {
+            graceTimer = window.setTimeout(done, 1200);
+          }
+        };
+
         video.addEventListener("canplaythrough", done, { once: true });
-        video.addEventListener("canplay", done, { once: true });
-        video.addEventListener("loadeddata", done, { once: true });
+        video.addEventListener("canplay", onCanPlay);
+        video.addEventListener("loadeddata", onLoadedData);
         video.addEventListener("error", done, { once: true });
+        video.addEventListener("stalled", onStallOrSuspend);
+        video.addEventListener("suspend", onStallOrSuspend);
       });
     };
 
     tasks.push(waitForVideo(introVideo, 3));
-    tasks.push(waitForVideo(headerVideo, 2));
+    tasks.push(waitForVideo(headerVideo, 3));
+    tasks.push(waitForVideo(bodyVideo, 2));
 
-    // 4. Warm card & timeline images into cache smoothly even if marked loading="lazy"
+    // 4. Warm and decode card & timeline images into cache even if marked loading="lazy"
     preloadImageUrls.forEach((src) => {
       tasks.push(
         new Promise((resolve) => {
           const img = new Image();
           const finish = () => resolve();
-          img.onload = finish;
+          const onReady = () => {
+            if (typeof img.decode === "function") {
+              img.decode().then(finish, finish);
+            } else {
+              finish();
+            }
+          };
+          img.onload = onReady;
           img.onerror = finish;
           img.src = src;
-          if (img.complete) finish();
+          if (img.complete) onReady();
         })
       );
     });
@@ -113,6 +168,12 @@ document.addEventListener("DOMContentLoaded", () => {
       targetRatio = 1;
       currentRatio = 1;
       renderProgress(1);
+
+      if (introVideo && introVideo.paused && introVideo.readyState >= 2) {
+        try {
+          introVideo.currentTime = 0;
+        } catch (_) {}
+      }
 
       window.setTimeout(() => {
         document.body.classList.remove("is-loading");
