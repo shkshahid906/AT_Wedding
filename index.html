@@ -42,7 +42,7 @@
     href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
   <noscript><style>#page-loader{display:none!important;}</style></noscript>
 </head>
 <body class="intro-active is-loading">
@@ -128,7 +128,7 @@
       aria-label="Tap to open invitation"
     >
       <span class="seal-hit-area" aria-hidden="true"></span>
-      <span class="seal-hint"><span class="seal-hint-text">Tap to open</span></span>
+      <span class="seal-hint"><span class="seal-hint-text">Tap</span></span>
     </button>
   </div>
 
@@ -156,6 +156,30 @@
         بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
       </p>
     </div>
+
+    <button
+      id="scroll-indicator"
+      type="button"
+      class="scroll-indicator"
+      aria-label="Scroll down to view invitation"
+    >
+      <span class="scroll-indicator__text">Scroll</span>
+      <svg
+        class="scroll-indicator__arrow"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.65"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 4v14" />
+        <path d="M7 13l5 5 5-5" />
+      </svg>
+    </button>
   </header>
 
   <main class="site-body">
@@ -756,6 +780,6 @@
     crossorigin="anonymous"
   ></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

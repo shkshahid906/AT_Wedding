@@ -933,4 +933,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  const scrollIndicator = document.getElementById("scroll-indicator");
+  if (scrollIndicator) {
+    const invitationSection = document.querySelector(".invitation-section");
+    scrollIndicator.addEventListener("click", () => {
+      if (invitationSection) {
+        invitationSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    const syncScrollIndicator = () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      scrollIndicator.classList.toggle("is-scrolled", y > 60);
+    };
+
+    syncScrollIndicator();
+    window.addEventListener("scroll", syncScrollIndicator, { passive: true });
+  }
 });
