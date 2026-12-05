@@ -113,8 +113,11 @@
     <video
       id="intro-video"
       class="intro-bg-video"
+      poster="intro-poster.jpg?v=1"
       muted
       playsinline
+      webkit-playsinline
+      disablepictureinpicture
       preload="auto"
       aria-hidden="true"
     >
@@ -135,14 +138,17 @@
   <header class="site-header">
     <video
       class="header-bg-video"
+      poster="header-poster.jpg?v=1"
       autoplay
       muted
       loop
       playsinline
+      webkit-playsinline
+      disablepictureinpicture
       preload="auto"
       aria-hidden="true"
     >
-      <source src="header.mp4?v=2" type="video/mp4">
+      <source src="header.mp4?v=3" type="video/mp4">
     </video>
 
     <div class="header-logo-wrap">
@@ -186,13 +192,16 @@
     <div class="body-bg" aria-hidden="true">
       <video
         class="body-bg-video"
+        poster="body-poster.jpg?v=1"
         autoplay
         muted
         loop
         playsinline
+        webkit-playsinline
+        disablepictureinpicture
         preload="auto"
       >
-        <source src="body.mp4?v=2" type="video/mp4">
+        <source src="body.mp4?v=3" type="video/mp4">
       </video>
     </div>
 
@@ -794,6 +803,6 @@
     crossorigin="anonymous"
   ></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

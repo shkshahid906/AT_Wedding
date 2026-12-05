@@ -21,6 +21,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const ARC_CIRCUMFERENCE = 389.56;
 
     const preloadImageUrls = [
+      "intro-poster.jpg?v=1",
+      "header-poster.jpg?v=1",
+      "body-poster.jpg?v=1",
       "groombridespelllogo.png",
       "Bismillah.png",
       "flower.png",
@@ -99,8 +102,9 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         const onStallOrSuspend = () => {
-          if (video.readyState >= 2 && !graceTimer) {
-            graceTimer = window.setTimeout(done, 1200);
+          // Mobile iOS Safari fires suspend at readyState 0/1 until user gesture; don't stall loader
+          if (!graceTimer) {
+            graceTimer = window.setTimeout(done, video.readyState >= 2 ? 600 : 1100);
           }
         };
 
@@ -753,6 +757,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!video) return Promise.resolve();
     video.muted = true;
     video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
     if (!video.paused) return Promise.resolve();
     const playPromise = video.play();
     return playPromise !== undefined
@@ -837,7 +844,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (headerVideo) {
-      headerVideo.currentTime = 0;
+      if (headerVideo.readyState >= 1) {
+        try {
+          headerVideo.currentTime = 0;
+        } catch (_) {}
+      }
       playMutedVideo(headerVideo);
     }
     playMutedVideo(bodyVideo);
@@ -860,12 +871,64 @@ document.addEventListener("DOMContentLoaded", () => {
       if (hasStarted) return;
       hasStarted = true;
 
+      if (
+        introVideo.error ||
+        introVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE
+      ) {
+        startFadeOut();
+        return;
+      }
+
+      if (introVideo.readyState >= 1 && introVideo.currentTime > 0.05) {
+        try {
+          introVideo.currentTime = 0;
+        } catch (_) {}
+      }
+
+      introVideo.muted = true;
+      introVideo.defaultMuted = true;
+      introVideo.setAttribute("muted", "");
+      introVideo.setAttribute("playsinline", "");
+      introVideo.setAttribute("webkit-playsinline", "");
+
+      const onTimeUpdate = () => {
+        if (
+          introVideo.duration &&
+          introVideo.currentTime >= Math.max(0, introVideo.duration - 2.0)
+        ) {
+          introVideo.removeEventListener("timeupdate", onTimeUpdate);
+          startFadeOut();
+        }
+      };
+
+      const maxPlaybackWait =
+        Number.isFinite(introVideo.duration) && introVideo.duration > 0
+          ? Math.ceil(introVideo.duration * 1000) + 1500
+          : 12000;
+      introFallbackTimer = window.setTimeout(startFadeOut, maxPlaybackWait);
+
+      introVideo.addEventListener("timeupdate", onTimeUpdate);
+      introVideo.addEventListener("ended", startFadeOut, { once: true });
+      introVideo.addEventListener("error", startFadeOut, { once: true });
+
+      const playPromise = introVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          startFadeOut();
+        });
+      }
+
+      // Unlock background videos synchronously inside user tap for iOS Safari
       bgVideos.forEach((video) => {
         playMutedVideo(video);
       });
 
       if (bgMusic) {
-        bgMusic.currentTime = 0;
+        if (bgMusic.readyState >= 1) {
+          try {
+            bgMusic.currentTime = 0;
+          } catch (_) {}
+        }
         const musicPromise = bgMusic.play();
         if (musicPromise !== undefined) {
           musicPromise
@@ -890,46 +953,6 @@ document.addEventListener("DOMContentLoaded", () => {
           { once: true }
         );
         window.setTimeout(hideHint, 650);
-      }
-
-      if (
-        introVideo.error ||
-        introVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE
-      ) {
-        startFadeOut();
-        return;
-      }
-
-      try {
-        introVideo.currentTime = 0;
-      } catch (_) {}
-
-      const onTimeUpdate = () => {
-        if (
-          introVideo.duration &&
-          introVideo.currentTime >= Math.max(0, introVideo.duration - 2.0)
-        ) {
-          introVideo.removeEventListener("timeupdate", onTimeUpdate);
-          startFadeOut();
-        }
-      };
-
-      const maxPlaybackWait =
-        Number.isFinite(introVideo.duration) && introVideo.duration > 0
-          ? Math.ceil(introVideo.duration * 1000) + 1500
-          : 6500;
-      introFallbackTimer = window.setTimeout(startFadeOut, maxPlaybackWait);
-
-      introVideo.addEventListener("timeupdate", onTimeUpdate);
-      introVideo.addEventListener("ended", startFadeOut, { once: true });
-      introVideo.addEventListener("error", startFadeOut, { once: true });
-
-      introVideo.muted = true;
-      const playPromise = introVideo.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          startFadeOut();
-        });
       }
     });
   }
