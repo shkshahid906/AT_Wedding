@@ -100,7 +100,7 @@ body.intro-active {
 }
 
 .loader-monogram-letter {
-  font-family: "Hello Bride Script", "Great Vibes", cursive;
+  font-family: "Hello Bride Script", "Parisienne", "Great Vibes", cursive;
   font-size: 2.35rem;
   line-height: 1;
   text-shadow: 0 1px 6px rgba(255, 250, 240, 0.9);
@@ -610,7 +610,7 @@ body.intro-active .scroll-indicator,
 
 .couple-name {
   display: block;
-  font-family: "Hello Bride Script", "Great Vibes", cursive;
+  font-family: "Hello Bride Script", "Parisienne", "Great Vibes", cursive;
   font-size: clamp(2.15rem, 1.4rem + 3.4vw, 3.6rem);
   font-weight: 400;
   line-height: 1.25;
@@ -697,7 +697,7 @@ body.intro-active .scroll-indicator,
 .save-date-title {
   position: relative;
   z-index: 2;
-  font-family: "Hello Bride Script", "Great Vibes", cursive;
+  font-family: "Hello Bride Script", "Parisienne", "Great Vibes", cursive;
   font-size: clamp(2.85rem, 2rem + 3.6vw, 4.3rem);
   font-weight: 400;
   line-height: 1.15;
@@ -824,7 +824,7 @@ body.intro-active .scroll-indicator,
 }
 
 .venue-heading {
-  font-family: "Hello Bride Script", "Great Vibes", cursive;
+  font-family: "Hello Bride Script", "Parisienne", "Great Vibes", cursive;
   font-size: clamp(2.6rem, 1.9rem + 3.2vw, 3.9rem);
   font-weight: 400;
   line-height: 1.15;
@@ -1043,7 +1043,7 @@ body.intro-active .scroll-indicator,
 }
 
 .locket-initial {
-  font-family: "Hello Bride Script", "Great Vibes", cursive;
+  font-family: "Hello Bride Script", "Parisienne", "Great Vibes", cursive;
   font-size: 38px;
   font-weight: 400;
   fill: #4e3818;
@@ -1176,7 +1176,7 @@ body.intro-active .scroll-indicator,
 }
 
 .countdown-heading {
-  font-family: "Hello Bride Script", "Great Vibes", cursive;
+  font-family: "Hello Bride Script", "Parisienne", "Great Vibes", cursive;
   font-size: clamp(2.7rem, 2rem + 3.2vw, 4rem);
   font-weight: 400;
   line-height: 1.15;
