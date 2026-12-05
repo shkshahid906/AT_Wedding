@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "flower.png",
       "sairadha_hall.jpg",
       "venue_map_bg.jpg",
-      "programtimeline.png",
+      "programtimeline.png?v=2",
       "flower-decor.png",
       "Decoration_elements_.png",
     ];
