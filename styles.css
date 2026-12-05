@@ -1375,3 +1375,10 @@ body.intro-active .music-toggle {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+.footer-credit {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(235, 212, 174, 0.65);
+}
