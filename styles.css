@@ -246,29 +246,23 @@ body.is-loading .seal-hint {
 
 .seal-hint {
   position: absolute;
-  top: 50%;
+  top: calc(100% + 14px);
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, 0);
   white-space: nowrap;
   opacity: 1;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.6s ease, transform 0.6s ease;
   pointer-events: none;
 }
 
 .seal-hint-text {
   display: inline-block;
-  padding: 0.28rem 0.9rem 0.28rem 1.05rem;
-  border-radius: 999px;
-  background: rgba(253, 248, 239, 0.86);
-  border: 1px solid rgba(180, 134, 45, 0.55);
-  box-shadow: 0 2px 12px rgba(74, 53, 26, 0.24);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(0.74rem, 2.2vw, 0.88rem);
+  font-size: clamp(0.8rem, 2.6vw, 0.95rem);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #5c4322;
+  color: #6b5335;
+  text-shadow: 0 1px 6px rgba(255, 252, 245, 0.9);
   user-select: none;
   animation: sealHintLoop 2.4s ease-in-out infinite;
 }
@@ -279,19 +273,20 @@ body.is-loading .seal-hint {
 
 .intro-overlay.is-playing .seal-hint {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.92);
+  transform: translate(-50%, 6px);
 }
 
 @keyframes sealHintLoop {
   0%,
   100% {
-    opacity: 0.72;
-    transform: scale(0.97);
+    opacity: 0.45;
+    transform: translateY(0) scale(0.98);
+    text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
   }
   50% {
     opacity: 1;
-    transform: scale(1.03);
-    box-shadow: 0 3px 14px rgba(212, 175, 55, 0.42);
+    transform: translateY(-4px) scale(1.03);
+    text-shadow: 0 2px 12px rgba(212, 175, 55, 0.55);
   }
 }
 
